@@ -1,0 +1,6 @@
+bin/
+obj/
+*.db-shm
+*.db-wal
+.vs/
+_Lab1_SimpleScadaExample/

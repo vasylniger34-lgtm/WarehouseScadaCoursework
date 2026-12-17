@@ -1,0 +1,94 @@
+@model IReadOnlyList<WarehouseScada.Core.SensorView>
+@{
+    ViewData["Title"] = "Графіки (тренди)";
+}
+
+<h2>Тренди технологічних параметрів</h2>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-md-5">
+        <label class="form-label small mb-1">Датчик</label>
+        <select id="trend-topic" class="form-select form-select-sm">
+            @foreach (var s in Model)
+            {
+                <option value="@s.Topic">@s.Name (@s.Topic)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label small mb-1">Період</label>
+        <select id="trend-minutes" class="form-select form-select-sm">
+            <option value="15">Останні 15 хвилин</option>
+            <option value="60" selected>Остання 1 година</option>
+            <option value="1440">Останні 24 години</option>
+            <option value="0">Усі записи</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button id="trend-refresh" class="btn btn-primary btn-sm w-100">Оновити</button>
+    </div>
+</div>
+
+<div class="card p-3">
+    <canvas id="trendChart" height="110"></canvas>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        let chart = null;
+
+        async function loadTrend() {
+            const topic = document.getElementById('trend-topic').value;
+            const minutes = document.getElementById('trend-minutes').value;
+            const res = await fetch(`/Trends/Data?topic=${encodeURIComponent(topic)}&minutes=${minutes}`);
+            if (!res.ok) return;
+            const data = await res.json();
+
+            const labels = data.points.map(p => p.time);
+            const values = data.points.map(p => p.value);
+            const threshold = data.points.map(() => data.max);
+            const unit = data.points.length > 0 ? data.points[0].unit : '';
+
+            if (chart) chart.destroy();
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: `${data.sensor} (${unit})`,
+                            data: values,
+                            borderColor: '#0f4c81',
+                            backgroundColor: 'rgba(15, 76, 129, 0.12)',
+                            fill: true,
+                            tension: 0.25
+                        },
+                        {
+                            label: `Аварійний поріг (${data.max})`,
+                            data: threshold,
+                            borderColor: '#c0392b',
+                            borderDash: [6, 4],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    animation: false,
+                    scales: {
+                        y: { beginAtZero: false }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('trend-topic').addEventListener('change', loadTrend);
+        document.getElementById('trend-minutes').addEventListener('change', loadTrend);
+        document.getElementById('trend-refresh').addEventListener('click', loadTrend);
+        loadTrend();
+        setInterval(loadTrend, 5000);
+    </script>
+}

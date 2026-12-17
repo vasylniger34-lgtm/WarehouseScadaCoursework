@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="100%" stop-color="#dde6f0"/>
+    </linearGradient>
+    <linearGradient id="coldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d7eefc"/>
+      <stop offset="100%" stop-color="#b8dff7"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#455a64"/>
+      <stop offset="100%" stop-color="#2f3e46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+
+  <!-- Warehouse Building Outline -->
+  <rect x="30" y="65" width="900" height="440" rx="10" fill="#ffffff" stroke="#37474f" stroke-width="3"/>
+  <rect x="30" y="35" width="900" height="36" rx="6" fill="url(#roofGrad)"/>
+  <text x="480" y="59" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">
+    СКЛАДСЬКИЙ КОМПЛЕКС — МНЕМОСХЕМА ТЕХНОЛОГІЧНОГО ПРОЦЕСУ
+  </text>
+
+  <!-- Main Storage Zone -->
+  <rect x="50" y="88" width="520" height="270" rx="8" fill="#f8fafc" stroke="#607d8b" stroke-width="2"/>
+  <text x="68" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#263238">
+    ОСНОВНА ЗОНА ЗБЕРІГАННЯ (СТЕЛАЖІ)
+  </text>
+
+  <!-- Racks -->
+  <g fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5">
+    <rect x="75" y="135" width="130" height="34" rx="3"/>
+    <rect x="75" y="182" width="130" height="34" rx="3"/>
+    <rect x="75" y="229" width="130" height="34" rx="3"/>
+    <rect x="235" y="135" width="130" height="34" rx="3"/>
+    <rect x="235" y="182" width="130" height="34" rx="3"/>
+    <rect x="235" y="229" width="130" height="34" rx="3"/>
+    <rect x="395" y="135" width="145" height="34" rx="3"/>
+    <rect x="395" y="182" width="145" height="34" rx="3"/>
+    <rect x="395" y="229" width="145" height="34" rx="3"/>
+  </g>
+  <!-- Pallet boxes -->
+  <g fill="#d99b52" stroke="#8d5b24" stroke-width="1">
+    <rect x="85" y="142" width="28" height="20" rx="2"/>
+    <rect x="122" y="142" width="28" height="20" rx="2"/>
+    <rect x="245" y="142" width="28" height="20" rx="2"/>
+    <rect x="282" y="189" width="28" height="20" rx="2"/>
+    <rect x="405" y="142" width="28" height="20" rx="2"/>
+    <rect x="445" y="236" width="28" height="20" rx="2"/>
+  </g>
+
+  <!-- Lighting fixtures -->
+  <g>
+    <rect x="120" y="92" width="60" height="8" rx="3" fill="#ffd54f" stroke="#f9a825"/>
+    <rect x="280" y="92" width="60" height="8" rx="3" fill="#ffd54f" stroke="#f9a825"/>
+    <rect x="440" y="92" width="60" height="8" rx="3" fill="#ffd54f" stroke="#f9a825"/>
+  </g>
+
+  <!-- Cold Zone -->
+  <rect x="595" y="88" width="315" height="210" rx="8" fill="url(#coldGrad)" stroke="#0277bd" stroke-width="2.5"/>
+  <text x="752" y="112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#01579b">
+    ХОЛОДИЛЬНА КАМЕРА
+  </text>
+  <!-- Cooling evaporator unit -->
+  <rect x="815" y="128" width="75" height="45" rx="4" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+  <line x1="825" y1="138" x2="880" y2="138" stroke="#0288d1" stroke-width="2"/>
+  <line x1="825" y1="148" x2="880" y2="148" stroke="#0288d1" stroke-width="2"/>
+  <line x1="825" y1="158" x2="880" y2="158" stroke="#0288d1" stroke-width="2"/>
+
+  <!-- Ventilation Duct -->
+  <rect x="595" y="315" width="315" height="65" rx="6" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+  <text x="612" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#37474f">
+    ПРИПЛИВНО-ВИТЯЖНА ВЕНТИЛЯЦІЯ
+  </text>
+  <circle cx="875" cy="348" r="18" fill="#b0bec5" stroke="#37474f" stroke-width="2"/>
+  <line x1="862" y1="348" x2="888" y2="348" stroke="#263238" stroke-width="2.5"/>
+  <line x1="875" y1="335" x2="875" y2="361" stroke="#263238" stroke-width="2.5"/>
+
+  <!-- Sorting Conveyor -->
+  <rect x="50" y="378" width="520" height="46" rx="22" fill="#455a64" stroke="#263238" stroke-width="2"/>
+  <line x1="80" y1="401" x2="540" y2="401" stroke="#cfd8dc" stroke-width="3" stroke-dasharray="14,10"/>
+  <circle cx="75" cy="401" r="12" fill="#90a4ae" stroke="#263238" stroke-width="2"/>
+  <circle cx="545" cy="401" r="12" fill="#90a4ae" stroke="#263238" stroke-width="2"/>
+  <rect x="180" y="383" width="36" height="24" rx="3" fill="#ffb74d" stroke="#e65100"/>
+  <rect x="360" y="383" width="36" height="24" rx="3" fill="#ffb74d" stroke="#e65100"/>
+  <text x="310" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#263238">
+    СОРТУВАЛЬНИЙ КОНВЕЄР
+  </text>
+
+  <!-- Loading Gate / Ramp -->
+  <rect x="595" y="400" width="315" height="88" rx="6" fill="#fff8e1" stroke="#f57c00" stroke-width="2"/>
+  <text x="752" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#e65100">
+    ВАНТАЖНІ ВОРОТА / РАМПА
+  </text>
+  <rect x="795" y="435" width="95" height="40" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <line x1="800" y1="445" x2="885" y2="445" stroke="#ef6c00" stroke-width="1.5"/>
+  <line x1="800" y1="455" x2="885" y2="455" stroke="#ef6c00" stroke-width="1.5"/>
+  <line x1="800" y1="465" x2="885" y2="465" stroke="#ef6c00" stroke-width="1.5"/>
+</svg>

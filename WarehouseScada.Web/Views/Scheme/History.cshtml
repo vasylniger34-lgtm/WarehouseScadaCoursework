@@ -1,0 +1,55 @@
+@model List<WarehouseScada.Web.Data.SensorSample>
+@{
+    ViewData["Title"] = "Історія показань";
+    var sensors = (IReadOnlyList<WarehouseScada.Core.SensorView>)ViewBag.Sensors;
+    string selectedTopic = ViewBag.SelectedTopic ?? "";
+    string fromVal = ViewBag.From ?? "";
+    string toVal = ViewBag.To ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Історія показань</h2>
+    <div>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">← до мнемосхеми</a>
+        <a asp-action="ExportCsv" asp-route-topic="@selectedTopic" asp-route-from="@fromVal" asp-route-to="@toVal" class="btn btn-outline-success btn-sm ms-1">Експорт CSV</a>
+    </div>
+</div>
+
+<form method="get" asp-action="History" class="row g-2 align-items-end mt-2 mb-3">
+    <div class="col-md-4">
+        <label class="form-label small mb-1">Датчик</label>
+        <select name="topic" class="form-select form-select-sm">
+            <option value="">Усі датчики</option>
+            @foreach (var s in sensors)
+            {
+                <option value="@s.Topic" selected="@(s.Topic == selectedTopic)">@s.Name (@s.Topic)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label small mb-1">Від</label>
+        <input type="date" name="from" value="@fromVal" class="form-control form-control-sm" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label small mb-1">До</label>
+        <input type="date" name="to" value="@toVal" class="form-control form-control-sm" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary btn-sm w-100">Фільтрувати</button>
+    </div>
+</form>
+
+<table class="table table-sm table-striped">
+    <tr>
+        <th>Час</th><th>Топік</th><th>Значення</th><th>Хто зберіг</th>
+    </tr>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.MeasuredAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
+            <td>@s.Topic</td>
+            <td>@s.Value @s.Unit</td>
+            <td>@s.SavedBy</td>
+        </tr>
+    }
+</table>

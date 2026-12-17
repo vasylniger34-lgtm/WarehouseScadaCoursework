@@ -1,0 +1,126 @@
+@model IReadOnlyList<WarehouseScada.Core.SensorView>
+@{
+    ViewData["Title"] = "Мнемосхема";
+    var uk = new System.Globalization.CultureInfo("uk-UA");
+    DateTime today = DateTime.Today;
+    DateTime first = new DateTime(today.Year, today.Month, 1);
+    int offset = ((int)first.DayOfWeek + 6) % 7;
+    int days = DateTime.DaysInMonth(today.Year, today.Month);
+    var actuators = (IReadOnlyList<WarehouseScada.Core.Entities.ActuatorView>)ViewBag.Actuators;
+}
+
+<h2>Мнемосхема складського комплексу (Варіант 18)</h2>
+@if (TempData["ControlMessage"] is string msg)
+{
+    <div class="alert alert-info py-2 mb-2">@msg</div>
+}
+
+<div class="scada-page">
+    <div class="scheme">
+        @foreach (var s in Model)
+        {
+            <div class="sensor" data-topic="@s.Topic" data-max="@s.Max" style="left: @(s.X)px; top: @(s.Y)px;">
+                <div class="name">@s.Name</div>
+                <div class="value">—</div>
+            </div>
+        }
+        @foreach (var a in actuators)
+        {
+            <div class="actuator off" data-topic="@a.Topic" data-kind="@a.Kind" style="left: @(a.X)px; top: @(a.Y)px;">
+                <span class="icon">@(a.Kind == "fan" ? "✻" : "💧")</span>
+                <div class="info">
+                    <div class="name">@a.Name</div>
+                    <div class="state">ВИМК [AUTO]</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div>
+        <table class="cal">
+            <caption>@uk.TextInfo.ToTitleCase(today.ToString("MMMM yyyy", uk))</caption>
+            <tr>
+                <th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th>
+            </tr>
+            <tr>
+                @for (int i = 0; i < offset; i++)
+                {
+                    <td></td>
+                }
+                @for (int d = 1; d <= days; d++)
+                {
+                    bool isWeekend = (offset + d - 1) % 7 >= 5;
+                    string css = d == today.Day ? "today" : (isWeekend ? "weekend" : "");
+                    <td class="@css">@d</td>
+                    if ((offset + d) % 7 == 0 && d < days)
+                    {
+                        @:</tr><tr>
+                    }
+                }
+            </tr>
+        </table>
+
+        <div class="card mt-3" style="width: 256px;">
+            <div class="card-header fw-bold py-2">Керування механізмами</div>
+            <div class="card-body p-2 d-flex flex-column gap-2">
+                @foreach (var a in actuators)
+                {
+                    <div class="border rounded p-2 bg-light" data-control-topic="@a.Topic">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong style="font-size: 0.9rem;">@a.Name</strong>
+                            <span class="badge bg-secondary mode-badge">AUTO</span>
+                        </div>
+                        <div class="text-muted mb-1" style="font-size: 0.75rem;">
+                            Уставки: On @a.OnLevel / Off @a.OffLevel @a.Unit
+                        </div>
+                        <div class="btn-group btn-group-sm w-100">
+                            <form method="post" asp-action="ControlActuator" class="d-inline flex-fill">
+                                <input type="hidden" name="id" value="@a.Id" />
+                                <input type="hidden" name="mode" value="AUTO" />
+                                <button class="btn btn-outline-primary btn-sm w-100">Авто</button>
+                            </form>
+                            <form method="post" asp-action="ControlActuator" class="d-inline flex-fill">
+                                <input type="hidden" name="id" value="@a.Id" />
+                                <input type="hidden" name="mode" value="MANUAL" />
+                                <input type="hidden" name="isOn" value="true" />
+                                <button class="btn btn-outline-success btn-sm w-100">Увімк</button>
+                            </form>
+                            <form method="post" asp-action="ControlActuator" class="d-inline flex-fill">
+                                <input type="hidden" name="id" value="@a.Id" />
+                                <input type="hidden" name="mode" value="MANUAL" />
+                                <input type="hidden" name="isOn" value="false" />
+                                <button class="btn btn-outline-danger btn-sm w-100">Вимк</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+    <form method="post" asp-action="Save">
+        <button class="btn btn-success">Зберегти показання</button>
+    </form>
+
+    <div class="ms-3 d-flex gap-2 align-items-center">
+        <span class="fw-semibold">Сценарій симулятора:</span>
+        <form method="post" asp-action="SetScenario">
+            <input type="hidden" name="scenario" value="NORMAL" />
+            <button class="btn btn-outline-secondary btn-sm">Нормальний режим</button>
+        </form>
+        <form method="post" asp-action="SetScenario">
+            <input type="hidden" name="scenario" value="ALARM_CO2" />
+            <button class="btn btn-outline-danger btn-sm">Аварія CO₂</button>
+        </form>
+        <form method="post" asp-action="SetScenario">
+            <input type="hidden" name="scenario" value="ALARM_COLD" />
+            <button class="btn btn-outline-warning btn-sm">Аварія Холод. камери</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/scheme.js"></script>
+}

@@ -1,0 +1,38 @@
+@model List<WarehouseScada.Web.Data.LoginEvent>
+@{
+    ViewData["Title"] = "Журнал подій";
+    var audit = (List<WarehouseScada.Web.Data.ControlAuditEvent>)ViewBag.AuditEvents;
+}
+
+<h2>Журнал команд керування, уставок та аварій</h2>
+<table class="table table-sm table-striped mb-4">
+    <tr>
+        <th>Час</th><th>Категорія</th><th>Користувач / Джерело</th><th>Об'єкт</th><th>Деталі</th>
+    </tr>
+    @foreach (var a in audit)
+    {
+        <tr class="@(a.Category == "Alarm" && a.Details.StartsWith("АВАРІЯ") ? "table-danger" : "")">
+            <td>@a.OccurredAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
+            <td><span class="badge bg-dark">@a.Category</span></td>
+            <td>@a.Actor</td>
+            <td>@a.Target</td>
+            <td>@a.Details</td>
+        </tr>
+    }
+</table>
+
+<h3>Журнал входів користувачів</h3>
+<table class="table table-sm">
+    <tr>
+        <th>Час</th><th>Користувач</th><th>Результат</th><th>IP</th>
+    </tr>
+    @foreach (var e in Model)
+    {
+        <tr class="@(e.Succeeded ? "" : "table-danger")">
+            <td>@e.TimeUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
+            <td>@e.UserName</td>
+            <td>@e.Result</td>
+            <td>@e.IpAddress</td>
+        </tr>
+    }
+</table>
