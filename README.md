@@ -64,6 +64,7 @@ dotnet run --project .
 ![Історія та CSV](screenshots/cw_07_history_csv.png)
 ![Журнал подій](screenshots/cw_08_journal.png)
 ![Telegram сповіщення](screenshots/cw_10_notifications.png)
+![Чат Telegram](screenshots/cw_13_telegram_chat.png)
 
 ### Розмежування доступу (RBAC) та Модульні тести (xUnit)
 ![Користувачі](screenshots/cw_09_rbac_users.png)
